@@ -1,13 +1,16 @@
 # HyprZero Rudiment Starter
 
-Build your first audio effect for HyprZero. **Starter Gain** is a stereo volume control written in Rust. It has one slider, so you can follow a change from the Inspector all the way to the audio samples.
+Use this repository to create your own Rudiment, an extension you can install in HyprZero. Every Rudiment has a `rudiment.json` manifest that names the package, identifies its publisher and tells HyprZero what it adds.
+
+## Start your own Rudiment
+
+Copy the example closest to what you want to build. Give your package its own name and replace the example publisher, `org.example`, with your own ID.
+
+- **Add a module to the graph.** Starter Gain shows how to declare a node with ports and connect an Inspector control to a Rust implementation. Use the root project for this example. [Build and adapt a module](docs/development.md)
+- **Add an agent to the chat.** The agent example is a complete package in one directory. Copy it and edit the manifest to point to your installed ACP-compatible CLI. It needs no Rust build. [Create an agent package](examples/acp-agent/README.md)
+
+You can also include a skill in your package to teach an agent how to use it. The included skill shows how to change a node parameter through the project SDK and read the value back. [Write a package skill](docs/development.md#optional-agent-skills)
 
 ## Try it in HyprZero
 
-1. [Build the package on macOS](docs/development.md#build-on-macos). In an open project, choose **HyprZero → Rudiments… → Install or update…** and select the generated package folder.
-2. Right-click empty space in the Graph, choose **Add Rudiment… → Starter Gain**, and insert it between a stereo source and your audio output. Connect the source to **Audio in** and **Audio out** to the output.
-3. Play the source. In the Inspector, move **Gain** from `1` to `0.5` to lower the level by about 6 dB, or to `0` to mute it. Choose **Undo** to restore the previous setting.
-
-## Make it yours
-
-Start with the [audio processor](src/gain.rs) to change the sound or the [package definition](src/package.rs) to change the controls. The [development guide](docs/development.md#adapt-the-effect) shows how to give your effect its own name, test it and package it for HyprZero.
+Open **HyprZero → Rudiments… → Install or update…** and select the folder containing your package’s `rudiment.json`. Once enabled, a graph module appears under **Add Rudiment…** in the Graph, and an agent appears in the **Agent** tile’s picker.

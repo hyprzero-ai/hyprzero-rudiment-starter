@@ -21,7 +21,9 @@ cargo run --locked --features packaging --bin rudiment-starter-package -- \
   dist/starter-gain
 ```
 
-Open **Install or update…** in HyprZero and select `dist/starter-gain/`. It contains `rudiment.json` and the library identified by its size and BLAKE3 digest. Confirming the selection enables that native code in the app. The packager requires a new destination for each build. If you use another name, substitute it in the test command below. [Try the effect in a project](../README.md#try-it-in-hyprzero)
+The generated `dist/starter-gain/` folder contains `rudiment.json` and the library identified by its size and BLAKE3 digest. The packager requires a new destination for each build. If you use another name, substitute it in the test command below.
+
+To try Starter Gain, install that folder in HyprZero. Right-click empty space in the Graph and choose **Add Rudiment… → Starter Gain**. Connect a playing stereo source to **Audio in** and **Audio out** to your output. In the Inspector, lower **Gain** from `1` to `0.5` to hear the level drop by about 6 dB. [Package installation](../README.md#try-it-in-hyprzero)
 
 ## Check the native package
 

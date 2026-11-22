@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.96"
 publish = false
-description = "Stereo Gain example for the HyprZero Rudiments SDK, native DSP ABI 6"
+description = "Starter project for building HyprZero Rudiments, with graph module and agent package examples"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
