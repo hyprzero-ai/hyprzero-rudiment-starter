@@ -1,0 +1,50 @@
+[package]
+name = "hyprzero-rudiment-starter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+publish = false
+description = "Stereo Gain example for the HyprZero Rudiments SDK, native DSP ABI 6"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+packaging = ["dep:ferment-rudiment-api", "dep:ferment-rudiment-host", "dep:ferment-skill-files", "dep:blake3"]
+
+[dependencies]
+ferment-dsp-api = { path = "../ferment-hypr/crates/dsp-api" }
+ferment-rudiment-api = { path = "../ferment-hypr/crates/rudiment-api", optional = true }
+ferment-rudiment-host = { path = "../ferment-hypr/crates/rudiment-host", optional = true }
+ferment-skill-files = { path = "../ferment-hypr/crates/skill-files", optional = true }
+blake3 = { version = "1", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+name = "rudiment-starter-package"
+path = "src/bin/package.rs"
+required-features = ["packaging"]
+
+[[test]]
+name = "native"
+required-features = ["packaging"]
+
+[[test]]
+name = "package_target"
+required-features = ["packaging"]
+
+[profile.dev]
+debug = 1
+incremental = false
+
+[profile.test]
+incremental = false
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"

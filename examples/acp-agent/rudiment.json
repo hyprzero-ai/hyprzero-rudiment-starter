@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "package": {
+    "publisher": "org.example",
+    "name": "ferment-rudiment-example-agent"
+  },
+  "version": "0.1.1",
+  "name": "Example ACP Agent",
+  "sdk": {
+    "major": 1,
+    "minor": 7
+  },
+  "dsp_abi": 0,
+  "artifacts": {},
+  "modules": [],
+  "dependencies": [],
+  "agents": [
+    {
+      "id": "grok",
+      "name": "Grok",
+      "icon": "brand-grok",
+      "command": "grok",
+      "arguments": [
+        "--no-auto-update",
+        "agent",
+        "stdio"
+      ],
+      "authentication": "cached_token",
+      "platforms": [
+        "aarch64-apple-darwin",
+        "x86_64-apple-darwin",
+        "x86_64-unknown-linux-gnu",
+        "aarch64-unknown-linux-gnu"
+      ],
+      "setup": "Install the official Grok CLI, run grok in Terminal and sign in, then choose Check in HyprZero. The grok command must be on the application PATH.",
+      "user_bin_directories": [
+        ".grok/bin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Build output, local packages and the exported SDK
+/target/
+/dist/
+/.local/
+/tmp/
+/sdk/
+
+# Local environment and Cargo credentials
+.env
+.env.*
+!.env.example
+/.cargo/credentials
+/.cargo/credentials.toml
+
+# Python skill caches
+__pycache__/
+*.pyc
+
+# OS metadata and editor swap files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
