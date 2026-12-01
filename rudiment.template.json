@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "package": {
+    "publisher": "org.example",
+    "name": "ferment-rudiment-starter"
+  },
+  "version": "0.1.1",
+  "name": "Rudiment Starter",
+  "sdk": {
+    "major": 1,
+    "minor": 2
+  },
+  "dsp_abi": 6,
+  "artifacts": {},
+  "modules": [
+    {
+      "id": "org.example.starter.gain",
+      "name": "Starter Gain",
+      "state_version": 1,
+      "inputs": 2,
+      "outputs": 2,
+      "ports": [
+        {
+          "id": "in",
+          "name": "Audio in",
+          "direction": "input",
+          "first_channel": 0,
+          "channels": 2
+        },
+        {
+          "id": "out",
+          "name": "Audio out",
+          "direction": "output",
+          "first_channel": 0,
+          "channels": 2
+        }
+      ],
+      "sources": [],
+      "parameters": [
+        {
+          "id": "gain",
+          "name": "Gain",
+          "group": "Level",
+          "unit": "linear",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 1.0,
+          "kind": {
+            "kind": "continuous"
+          }
+        }
+      ],
+      "transport": false,
+      "streaming": false,
+      "presentations": {
+        "tile": {
+          "name": "Starter Gain",
+          "size": [
+            320,
+            144
+          ],
+          "elements": [
+            {
+              "id": "title",
+              "bounds": [
+                8,
+                8,
+                304,
+                24
+              ],
+              "content": {
+                "kind": "label",
+                "text": "Stereo gain · SDK example"
+              }
+            },
+            {
+              "id": "gain",
+              "bounds": [
+                8,
+                40,
+                304,
+                40
+              ],
+              "content": {
+                "kind": "parameter",
+                "parameter": "gain",
+                "style": "slider"
+              }
+            },
+            {
+              "id": "authored-value",
+              "bounds": [
+                8,
+                96,
+                304,
+                24
+              ],
+              "content": {
+                "kind": "drawing",
+                "primitives": [
+                  {
+                    "shape": "parameter_bar",
+                    "parameter": "gain",
+                    "ink": "accent"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "node": {
+          "name": "Gain",
+          "size": [
+            160,
+            48
+          ],
+          "elements": [
+            {
+              "id": "gain",
+              "bounds": [
+                8,
+                8,
+                144,
+                32
+              ],
+              "content": {
+                "kind": "parameter",
+                "parameter": "gain",
+                "style": "number"
+              }
+            }
+          ]
+        },
+        "inspector": null
+      }
+    }
+  ],
+  "dependencies": []
+}

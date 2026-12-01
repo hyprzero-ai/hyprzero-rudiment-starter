@@ -14,3 +14,5 @@ You can also include a skill in your package to teach an agent how to use it. Th
 ## Try it in HyprZero
 
 Open **HyprZero → Rudiments… → Install or update…** and select the folder containing your package’s `rudiment.json`. Once enabled, a graph module appears under **Add Rudiment…** in the Graph, and an agent appears in the **Agent** tile’s picker.
+
+The starter and its examples are available under MIT or Apache-2.0, at your option. [MIT](LICENSE-MIT) · [Apache-2.0](LICENSE-APACHE)

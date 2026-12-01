@@ -1,8 +1,6 @@
-#![cfg(feature = "packaging")]
-
 #[test]
 fn acp_template_uses_the_public_package_contract_without_a_native_artifact() {
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/acp-agent");
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../examples/acp-agent");
     let package = ferment_rudiment_host::Installed::open(&root)
         .expect("ACP author template is a valid independently installable package");
     assert_eq!(package.manifest().agents.len(), 1);

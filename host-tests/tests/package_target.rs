@@ -8,15 +8,17 @@ fn explicit_cross_target_is_verified_and_published_without_loading_the_library()
     // Data-only fixture: invalid executable bytes make accidental dlopen visible.
     std::fs::write(&binary, b"not executable; packaging only").unwrap();
     let destination = temp.path().join("windows");
-    let output = Command::new(env!("CARGO_BIN_EXE_rudiment-starter-package"))
-        .current_dir(temp.path())
-        .args([
-            binary.as_os_str(),
-            destination.as_os_str(),
-            "x86_64-pc-windows-msvc".as_ref(),
-        ])
-        .output()
-        .unwrap();
+    let output = Command::new(
+        std::env::var_os("HYPR_STARTER_PACKAGER").expect("path to built Starter packager"),
+    )
+    .current_dir(temp.path())
+    .args([
+        binary.as_os_str(),
+        destination.as_os_str(),
+        "x86_64-pc-windows-msvc".as_ref(),
+    ])
+    .output()
+    .unwrap();
     assert!(
         output.status.success(),
         "{}",
@@ -28,7 +30,7 @@ fn explicit_cross_target_is_verified_and_published_without_loading_the_library()
     assert_eq!(manifest.skills.len(), 1);
     let skill = &manifest.skills[0];
     assert_eq!(skill.name, "starter-gain");
-    let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("skills/starter-gain");
+    let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../skills/starter-gain");
     assert_eq!(
         skill.instructions,
         std::fs::read_to_string(source.join("SKILL.md")).unwrap()
@@ -49,14 +51,16 @@ fn explicit_cross_target_is_verified_and_published_without_loading_the_library()
         std::fs::read(destination.join("example.dll")).unwrap(),
         std::fs::read(&binary).unwrap()
     );
-    let again = Command::new(env!("CARGO_BIN_EXE_rudiment-starter-package"))
-        .args([
-            binary.as_os_str(),
-            destination.as_os_str(),
-            "x86_64-pc-windows-msvc".as_ref(),
-        ])
-        .output()
-        .unwrap();
+    let again = Command::new(
+        std::env::var_os("HYPR_STARTER_PACKAGER").expect("path to built Starter packager"),
+    )
+    .args([
+        binary.as_os_str(),
+        destination.as_os_str(),
+        "x86_64-pc-windows-msvc".as_ref(),
+    ])
+    .output()
+    .unwrap();
     assert!(!again.status.success());
 }
 
@@ -67,7 +71,7 @@ fn package_with_skills(
 ) -> std::process::Output {
     let binary = root.join("example.dll");
     std::fs::write(&binary, b"data-only fixture").unwrap();
-    Command::new(env!("CARGO_BIN_EXE_rudiment-starter-package"))
+    Command::new(std::env::var_os("HYPR_STARTER_PACKAGER").expect("path to built Starter packager"))
         .arg(binary)
         .arg(root.join(name))
         .arg("--skills")

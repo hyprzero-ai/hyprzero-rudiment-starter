@@ -2,23 +2,12 @@
 
 ## Build on macOS
 
-The commands below target Apple Silicon. Install Rust 1.96 or later. Place the starter beside the matching HyprZero SDK and media engine checkouts so Cargo can resolve the local dependencies.
-
-```text
-Ferment/
-├── hyprzero-rudiment-starter/
-├── ferment-hypr/
-└── ferment-perception-engine/
-```
-
-Run the following from `hyprzero-rudiment-starter/`. Cargo shares the host checkout’s `target/` directory. Build the DSP library first, then use the packaging tool to bundle it.
+Use Rust 1.96 or later and a Hypr CLI with `hypr rudiment pack`. The example below is for Apple Silicon. The SDK version pinned in Cargo.toml is currently a release candidate tested in a local Cargo registry. Until its first public release, configure Cargo to use that registry or patch the SDK dependency to an unpacked copy of its crate archive.
 
 ```sh
 cargo build --locked --lib
 mkdir -p dist
-cargo run --locked --features packaging --bin rudiment-starter-package -- \
-  ../ferment-hypr/target/debug/libhyprzero_rudiment_starter.dylib \
-  dist/starter-gain
+hypr rudiment pack rudiment.template.json target/debug/libhyprzero_rudiment_starter.dylib dist/starter-gain --skills skills
 ```
 
 The generated `dist/starter-gain/` folder contains `rudiment.json` and the library identified by its size and BLAKE3 digest. The packager requires a new destination for each build. If you use another name, substitute it in the test command below.
@@ -29,13 +18,18 @@ To try Starter Gain, install that folder in HyprZero. Right-click empty space in
 
 ```sh
 cargo test --locked --features packaging
-FERMENT_TEST_STARTER_PACKAGE="$PWD/dist/starter-gain" \
-  cargo test --locked --features packaging --test native -- --ignored --test-threads=1
 cargo fmt --check
 cargo clippy --locked --all-targets --features packaging -- -D warnings
 ```
 
-The first test suite checks the DSP, package declarations, skills and ACP example. The second command loads your freshly built library in a temporary installation and feeds it stereo samples. It checks that a gain change takes effect at the specified frame, Stop All produces silence, and the host can disable and reactivate the effect. You can run it before opening the app. [Native integration test](../tests/native.rs)
+Maintainers with the Hypr checkout can run the real installer, native audio and package tests separately. The host fixture uses a sibling checkout named `ferment-hypr`. Set `HYPR_CLI` to the matching CLI if it is outside PATH.
+
+```sh
+cargo build --locked --features packaging --bin rudiment-starter-package
+export HYPR_STARTER_PACKAGER="$PWD/target/debug/rudiment-starter-package"
+cargo test --manifest-path host-tests/Cargo.toml
+FERMENT_TEST_STARTER_PACKAGE="$PWD/dist/starter-gain" cargo test --manifest-path host-tests/Cargo.toml --test native -- --ignored
+```
 
 To exercise the host’s editor and SDK together, run `just rudiment-starter-check DJ_PACKAGE STARTER_PACKAGE` from `ferment-hypr/` with absolute paths to both built packages. The DJ package supplies a stereo signal for this test. The harness checks the controls, processed audio, Undo and reopening a saved project.
 
@@ -44,15 +38,15 @@ To exercise the host’s editor and SDK together, run `just rudiment-starter-che
 | To change | Start here |
 | --- | --- |
 | How the effect sounds | [src/gain.rs](../src/gain.rs) multiplies each stereo frame by the current gain. Values range from 0 to 1, with a default of 1. Changes apply at their exact frame without smoothing, so a sudden jump can click. |
-| What appears in HyprZero | [src/package.rs](../src/package.rs) declares the module name, stereo ports, parameter and custom tile and node controls. The Inspector uses the host’s standard control for the same parameter. |
+| What appears in HyprZero | [rudiment.template.json](../rudiment.template.json) declares the module name, stereo ports, parameter and custom tile and node controls. The Inspector uses the host’s standard control for the same parameter. |
 | Which effect a saved project loads | [src/lib.rs](../src/lib.rs) defines the publisher, package, module and parameter IDs. The example ships as `org.example/ferment-rudiment-starter` with module ID `org.example.starter.gain`. |
 | How the host loads it | [src/native.rs](../src/native.rs) adapts the safe Rust processor to the native DSP ABI. [src/bin/package.rs](../src/bin/package.rs) bundles the compiled library and manifest. |
 
-For a new Rudiment, set your Cargo name and version in [Cargo.toml](../Cargo.toml), choose your own publisher and module ID, and keep the `ferment-rudiment-` prefix on the manifest package name. Rebuild with the new library filename. Once people save projects with your effect, keep its IDs and slot order stable. When adding a parameter, update the descriptor, manifest, DSP and tests together. Keep allocation, locks, file access and project SDK calls outside the audio callback. [Native DSP contract](https://github.com/lockvoid/ferment-hypr/blob/ux/redesign/crates/dsp-api/src/lib.rs)
+For a new Rudiment, set your Cargo name and version in [Cargo.toml](../Cargo.toml), match the version in `rudiment.template.json`, choose your own publisher and module ID, and keep the `ferment-rudiment-` prefix on the manifest package name. Rebuild with the new library filename. Once people save projects with your effect, keep its IDs and slot order stable. When adding a parameter, update the descriptor, manifest, DSP and tests together. Keep allocation, locks, file access and project SDK calls outside the audio callback. [Native DSP contract](https://github.com/hyprzero-ai/hyprzero/blob/main/crates/rudiments-sdk/src/abi/mod.rs)
 
 ## Package compatibility
 
-Starter Gain 0.1.0 uses manifest format 1 and native DSP ABI 6. With the included agent skill it requires Rudiments SDK 1.11. The Gain effect alone requires SDK 1.2. The packager accepts `NATIVE_LIBRARY NEW_DIRECTORY [TARGET] [--skills DIRECTORY]`. It defaults to the current host target. When packaging a cross-compiled library, pass the target triple used to compile that library. Publish changed releases under a new package version. For same-version builds while developing in a project, see the [Rudiment Builder guide](https://github.com/lockvoid/ferment-hypr/blob/ux/redesign/docs/rudiment-builder.md).
+Starter Gain 0.1.1 uses manifest format 1 and native DSP ABI 6. With the included agent skill it requires Rudiments SDK 1.11. The Gain effect alone requires SDK 1.2. The optional `rudiment-starter-package` compatibility command accepts `NATIVE_LIBRARY NEW_DIRECTORY [TARGET] [--skills DIRECTORY]`. It defaults to the current host target. When packaging a cross-compiled library, pass the target triple used to compile that library. Publish changed releases under a new package version. For same-version builds while developing in a project, see the [Rudiment Builder guide](https://github.com/lockvoid/ferment-hypr/blob/ux/redesign/docs/rudiment-builder.md).
 
 ## Optional agent skills
 

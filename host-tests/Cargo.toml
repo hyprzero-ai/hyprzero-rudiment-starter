@@ -1,0 +1,22 @@
+[package]
+name = "starter-host-tests"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+hyprzero-rudiment-starter = { path = ".." }
+ferment-dsp-api = { path = "../../ferment-hypr/crates/dsp-api" }
+ferment-rudiment-api = { path = "../../ferment-hypr/crates/rudiment-api" }
+ferment-rudiment-host = { path = "../../ferment-hypr/crates/rudiment-host" }
+tempfile = "3"
+serde_json = "1"
+
+[patch.crates-io]
+hyprzero-rudiments-sdk = { path = "../../ferment-hypr/crates/rudiments-sdk" }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[workspace]

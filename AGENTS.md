@@ -1,8 +1,7 @@
 # Working on a HyprZero Rudiment
 
 This is an independently built example, not part of the Hypr Cargo workspace.
-Before changing code, read `README.md` and the complete native contract at
-`../ferment-hypr/crates/dsp-api/src/lib.rs`. Other links are task-specific references.
+Before changing code, read `README.md` and the complete native contract in the SDK crate’s `src/abi/mod.rs`. Other links are task-specific references.
 The Gain DSP/UI contract is manifest format 1, minimum SDK 1.2, native DSP ABI 6.
 The default package includes optional skills and therefore requires SDK 1.11.
 An absent/empty skills collection preserves SDK 1.2. Native ABI stays 6.
@@ -11,14 +10,14 @@ compatibility from the Cargo package version.
 
 - `src/gain.rs`: safe, allocation-free stereo processor and event validation.
 - `src/native.rs`: the only unsafe code; C ABI pointer/lifetime boundary.
-- `src/package.rs`: data-only descriptor, UI declaration and manifest builder.
+- `rudiment.template.json`: data-only package, module and UI declaration.
 - `src/bin/package.rs`: explicit local packaging; never install or enable here.
 - `skills/<name>/SKILL.md`: optional agent workflows; text resources are embedded
   in the manifest at packaging time by the public `ferment-skill-files` loader.
-- `tests/native.rs`: real separately built library and installer lifecycle.
+- `host-tests/tests/native.rs`: real separately built library and installer lifecycle.
 - `examples/`: optional control-plane/media examples, never audio callbacks.
 
-Use the public `ferment-dsp-api` and `ferment-rudiment-*` APIs. Never import app
+Use `hyprzero-rudiments-sdk` in the extension and the installed Hypr CLI for packaging. The host-tests crate may link the private host fixture. Never import app
 internals, own another audio device, duplicate the media/analysis engine, or put
 UI/JSON/files/network/locks/allocations in process or input-history retirement.
 Instance calls are exclusive; entry/describe/create may run concurrently. Never

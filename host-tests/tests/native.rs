@@ -14,7 +14,14 @@ fn install_enable_process_disable_retire_and_enable_again() {
     );
     assert_eq!(
         package.manifest().modules,
-        [hyprzero_rudiment_starter::package::module()]
+        [
+            serde_json::from_str::<ferment_rudiment_api::Manifest>(include_str!(
+                "../../rudiment.template.json"
+            ))
+            .unwrap()
+            .modules
+            .remove(0)
+        ]
     );
     let temporary = tempfile::tempdir().unwrap();
     let mut manager = Manager::new(&temporary.path().join("installed")).unwrap();

@@ -4,8 +4,6 @@
 mod gain;
 #[allow(unsafe_code)]
 mod native;
-#[cfg(feature = "packaging")]
-pub mod package;
 
 pub const PUBLISHER: &str = "org.example";
 pub const PACKAGE_NAME: &str = "ferment-rudiment-starter";
@@ -14,10 +12,10 @@ pub const GAIN_ID: &str = "gain";
 pub const GAIN_DEFAULT: f64 = 1.;
 
 /// Data only, also used to compare the separately compiled library at activation.
-pub fn descriptor() -> ferment_dsp_api::Descriptor {
+pub fn descriptor() -> hyprzero_rudiments_sdk::abi::Descriptor {
     let mut id = [0; 64];
     id[..MODULE_ID.len()].copy_from_slice(MODULE_ID.as_bytes());
-    ferment_dsp_api::Descriptor {
+    hyprzero_rudiments_sdk::abi::Descriptor {
         id,
         inputs: 2,
         outputs: 2,
