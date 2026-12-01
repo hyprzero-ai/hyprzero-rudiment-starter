@@ -7,10 +7,10 @@ mod processor;
 
 const MODULE_ID: &str = "org.example.template.stereo";
 
-fn descriptor() -> hyprzero_rudiments_sdk::abi::Descriptor {
+fn descriptor() -> hyprzero_rudiment_sdk::abi::Descriptor {
     let mut id = [0; 64];
     id[..MODULE_ID.len()].copy_from_slice(MODULE_ID.as_bytes());
-    hyprzero_rudiments_sdk::abi::Descriptor {
+    hyprzero_rudiment_sdk::abi::Descriptor {
         id,
         inputs: 2,
         outputs: 2,

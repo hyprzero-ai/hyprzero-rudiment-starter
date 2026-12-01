@@ -2,7 +2,7 @@
 //! live, nonoverlapping buffers and calls an instance exclusively. Null/length
 //! checks cannot make hostile native pointers safe; this is not a sandbox.
 use crate::gain::Gain;
-use hyprzero_rudiments_sdk::abi as api;
+use hyprzero_rudiment_sdk::abi as api;
 use std::{ffi::c_void, mem::size_of, ptr, slice};
 
 #[unsafe(no_mangle)]

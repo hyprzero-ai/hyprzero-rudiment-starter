@@ -1,7 +1,7 @@
 //! Only pointer/ownership adapter. A conforming trusted host supplies aligned,
 //! live, nonoverlapping buffers and calls an instance exclusively. Null/length
 //! checks cannot make hostile native pointers safe; this is not a sandbox.
-use hyprzero_rudiments_sdk::abi as api;
+use hyprzero_rudiment_sdk::abi as api;
 use std::{ffi::c_void, mem::size_of, ptr, slice};
 
 struct Instance {

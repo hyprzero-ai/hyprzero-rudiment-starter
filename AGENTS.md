@@ -18,7 +18,7 @@ compatibility from the Cargo package version.
 - `host-tests/tests/native.rs`: real separately built library and installer lifecycle.
 - `examples/acp-agent/` and `examples/media.ts`: optional control-plane/media examples.
 
-Use `hyprzero-rudiments-sdk` in the extension and the installed Hypr CLI for packaging. The host-tests crate may link the private host fixture. Never import app
+Use `hyprzero-rudiment-sdk` in the extension and the installed Hypr CLI for packaging. The host-tests crate may link the private host fixture. Never import app
 internals, own another audio device, duplicate the media/analysis engine, or put
 UI/JSON/files/network/locks/allocations in process or input-history retirement.
 Instance calls are exclusive; entry/describe/create may run concurrently. Never

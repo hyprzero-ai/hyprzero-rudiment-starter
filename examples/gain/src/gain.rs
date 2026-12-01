@@ -1,5 +1,5 @@
 //! Safe DSP. Validation precedes state/output mutation; no heap work here.
-use hyprzero_rudiments_sdk::abi as api;
+use hyprzero_rudiment_sdk::abi as api;
 
 pub(crate) struct Gain {
     pub config: api::Config,
