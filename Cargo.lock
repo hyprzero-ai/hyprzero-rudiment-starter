@@ -3,8 +3,8 @@
 version = 4
 
 [[package]]
-name = "hyprzero-rudiment-starter"
-version = "0.1.1"
+name = "hyprzero-rudiment-template"
+version = "0.1.0"
 dependencies = [
  "hyprzero-rudiments-sdk",
 ]

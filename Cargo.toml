@@ -1,26 +1,17 @@
 [package]
-name = "hyprzero-rudiment-starter"
-version = "0.1.1"
+name = "hyprzero-rudiment-template"
+version = "0.1.0"
 license = "MIT OR Apache-2.0"
 edition = "2024"
 rust-version = "1.96"
 publish = false
-description = "Starter project for building HyprZero Rudiments, with graph module and agent package examples"
+description = "Minimal stereo audio Rudiment for HyprZero"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
-[features]
-default = []
-packaging = []
-
 [dependencies]
 hyprzero-rudiments-sdk = "=0.1.0-alpha.1"
-
-[[bin]]
-name = "rudiment-starter-package"
-path = "src/bin/package.rs"
-required-features = ["packaging"]
 
 [profile.dev]
 debug = 1

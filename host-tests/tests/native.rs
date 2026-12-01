@@ -16,7 +16,7 @@ fn install_enable_process_disable_retire_and_enable_again() {
         package.manifest().modules,
         [
             serde_json::from_str::<ferment_rudiment_api::Manifest>(include_str!(
-                "../../rudiment.template.json"
+                "../../examples/gain/rudiment.template.json"
             ))
             .unwrap()
             .modules

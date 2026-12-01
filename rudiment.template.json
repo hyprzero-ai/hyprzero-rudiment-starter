@@ -2,10 +2,10 @@
   "format": 1,
   "package": {
     "publisher": "org.example",
-    "name": "ferment-rudiment-starter"
+    "name": "ferment-rudiment-template"
   },
-  "version": "0.1.1",
-  "name": "Rudiment Starter",
+  "version": "0.1.0",
+  "name": "Stereo Template",
   "sdk": {
     "major": 1,
     "minor": 2
@@ -14,8 +14,8 @@
   "artifacts": {},
   "modules": [
     {
-      "id": "org.example.starter.gain",
-      "name": "Starter Gain",
+      "id": "org.example.template.stereo",
+      "name": "Stereo Template",
       "state_version": 1,
       "inputs": 2,
       "outputs": 2,
@@ -36,103 +36,9 @@
         }
       ],
       "sources": [],
-      "parameters": [
-        {
-          "id": "gain",
-          "name": "Gain",
-          "group": "Level",
-          "unit": "linear",
-          "minimum": 0.0,
-          "maximum": 1.0,
-          "default": 1.0,
-          "kind": {
-            "kind": "continuous"
-          }
-        }
-      ],
+      "parameters": [],
       "transport": false,
-      "streaming": false,
-      "presentations": {
-        "tile": {
-          "name": "Starter Gain",
-          "size": [
-            320,
-            144
-          ],
-          "elements": [
-            {
-              "id": "title",
-              "bounds": [
-                8,
-                8,
-                304,
-                24
-              ],
-              "content": {
-                "kind": "label",
-                "text": "Stereo gain · SDK example"
-              }
-            },
-            {
-              "id": "gain",
-              "bounds": [
-                8,
-                40,
-                304,
-                40
-              ],
-              "content": {
-                "kind": "parameter",
-                "parameter": "gain",
-                "style": "slider"
-              }
-            },
-            {
-              "id": "authored-value",
-              "bounds": [
-                8,
-                96,
-                304,
-                24
-              ],
-              "content": {
-                "kind": "drawing",
-                "primitives": [
-                  {
-                    "shape": "parameter_bar",
-                    "parameter": "gain",
-                    "ink": "accent"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        "node": {
-          "name": "Gain",
-          "size": [
-            160,
-            48
-          ],
-          "elements": [
-            {
-              "id": "gain",
-              "bounds": [
-                8,
-                8,
-                144,
-                32
-              ],
-              "content": {
-                "kind": "parameter",
-                "parameter": "gain",
-                "style": "number"
-              }
-            }
-          ]
-        },
-        "inspector": null
-      }
+      "streaming": false
     }
   ],
   "dependencies": []

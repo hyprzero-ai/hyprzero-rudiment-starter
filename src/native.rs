@@ -1,9 +1,13 @@
 //! Only pointer/ownership adapter. A conforming trusted host supplies aligned,
 //! live, nonoverlapping buffers and calls an instance exclusively. Null/length
 //! checks cannot make hostile native pointers safe; this is not a sandbox.
-use crate::gain::Gain;
 use hyprzero_rudiments_sdk::abi as api;
 use std::{ffi::c_void, mem::size_of, ptr, slice};
+
+struct Instance {
+    config: api::Config,
+    next_frame: Option<u64>,
+}
 
 #[unsafe(no_mangle)]
 unsafe extern "C" fn ferment_dsp_entry_v6(
@@ -55,23 +59,21 @@ unsafe extern "C" fn create(
         return api::INVALID;
     }
     // SAFETY: non-null config is borrowed for this call, never retained.
-    let Some(gain) = Gain::new(unsafe { *config }) else {
+    let config = unsafe { *config };
+    if config.identity.epoch == 0
+        || config.identity.instance == 0
+        || !(8_000..=192_000).contains(&config.sample_rate)
+        || !(1..=api::MAX_FRAMES).contains(&config.max_frames)
+    {
         return api::INVALID;
-    };
-    // SAFETY: transfer one owned box, returned only to the serialized ABI calls.
-    unsafe { out.write(Box::into_raw(Box::new(gain)).cast()) };
+    }
+    let instance = Box::new(Instance {
+        config,
+        next_frame: None,
+    });
+    // SAFETY: the host takes ownership and serializes subsequent calls.
+    unsafe { out.write(Box::into_raw(instance).cast()) };
     api::OK
-}
-
-unsafe fn events<'a>(pointer: *const api::Event, count: u32) -> Option<&'a [api::Event]> {
-    if count > api::MAX_EVENTS || (count != 0 && pointer.is_null()) {
-        return None;
-    }
-    if count == 0 {
-        return Some(&[]);
-    }
-    // SAFETY: caller keeps aligned event storage alive for this exclusive call.
-    Some(unsafe { slice::from_raw_parts(pointer, count as usize) })
 }
 
 unsafe extern "C" fn process(
@@ -83,25 +85,27 @@ unsafe extern "C" fn process(
         return api::INVALID;
     }
     // SAFETY: host owns this live instance exclusively and lends a valid block.
-    let (gain, block) = unsafe { (&mut *handle.cast::<Gain>(), &*block) };
-    let frames = block.context.frames;
-    if !(1..=gain.config.max_frames).contains(&frames)
-        || block.input_samples != frames * 2
-        || block.output_samples != frames * 2
+    let (instance, block) = unsafe { (&mut *handle.cast::<Instance>(), &*block) };
+    let ctx = block.context;
+    let Some(next_frame) = ctx.device_frame.checked_add(u64::from(ctx.frames)) else {
+        return api::INVALID;
+    };
+    if ctx.identity != instance.config.identity
+        || instance
+            .next_frame
+            .is_some_and(|next| next != ctx.device_frame)
+        || !(1..=instance.config.max_frames).contains(&ctx.frames)
+        || ctx.project_playing > 1
+        || ctx.reserved != 0
+        || ctx.flags & !api::STOP_ALL != 0
+        || block.input_samples != ctx.frames * 2
+        || block.output_samples != block.input_samples
         || block.inputs.is_null()
         || block.outputs.is_null()
+        || (ctx.flags & api::STOP_ALL == 0 && block.event_count != 0)
     {
         return api::INVALID;
     }
-    let events = if block.context.flags & api::STOP_ALL != 0 {
-        &[][..]
-    } else {
-        // SAFETY: events live until return, bounded before constructing a slice.
-        let Some(events) = (unsafe { events(block.events, block.event_count) }) else {
-            return api::INVALID;
-        };
-        events
-    };
     // SAFETY: host guarantees distinct valid input/output buffers with checked
     // lengths, live only for this call; neither slice escapes the safe processor.
     let (input, output) = unsafe {
@@ -110,50 +114,51 @@ unsafe extern "C" fn process(
             slice::from_raw_parts_mut(block.outputs, block.output_samples as usize),
         )
     };
-    let status = gain.process(block.context, input, output, events);
-    if status == api::OK {
-        // SAFETY: host supplies writable nonoverlapping read-back storage.
-        unsafe { observation.write(api::Observation::default()) };
+    if ctx.flags & api::STOP_ALL != 0 {
+        output.fill(0.);
+    } else {
+        if input.iter().any(|sample| !sample.is_finite()) {
+            return api::INVALID;
+        }
+        crate::processor::process(input, output);
     }
-    status
+    instance.next_frame = Some(next_frame);
+    // SAFETY: the host supplies writable observation storage.
+    unsafe { observation.write(api::Observation::default()) };
+    api::OK
 }
 
 unsafe extern "C" fn prepare(
     handle: *mut c_void,
-    pointer: *const api::Event,
+    _events: *const api::Event,
     count: u32,
     work: u32,
     observation: *mut api::Observation,
 ) -> api::Status {
-    if handle.is_null() || observation.is_null() {
+    if handle.is_null()
+        || observation.is_null()
+        || count != 0
+        || !(1..=api::MAX_PREPARE_WORK).contains(&work)
+    {
         return api::INVALID;
     }
-    // SAFETY: host lends event storage for this exclusive call only.
-    let Some(events) = (unsafe { events(pointer, count) }) else {
-        return api::INVALID;
-    };
-    // SAFETY: live exclusive instance from create, not concurrently processing.
-    let status = unsafe { &mut *handle.cast::<Gain>() }.prepare(events, work);
-    if status == api::OK {
-        // SAFETY: caller supplies valid exclusive read-back storage.
-        unsafe { observation.write(api::Observation::default()) };
-    }
-    status
+    // SAFETY: the host supplies writable observation storage.
+    unsafe { observation.write(api::Observation::default()) };
+    api::OK
 }
 
 unsafe extern "C" fn retire_inputs(handle: *mut c_void, channels: u32) -> api::Status {
-    if handle.is_null() {
+    if handle.is_null() || channels == 0 || channels & !0b11 != 0 {
         return api::INVALID;
     }
-    // SAFETY: exclusive live instance; no borrowed buffer or pointer is retained.
-    unsafe { &mut *handle.cast::<Gain>() }.retire_inputs(channels)
+    api::OK
 }
 
 unsafe extern "C" fn destroy(handle: *mut c_void) {
     if !handle.is_null() {
         // SAFETY: host returns this owned box exactly once, off callback, after
         // all calls finish and while the library code is still loaded.
-        drop(unsafe { Box::from_raw(handle.cast::<Gain>()) });
+        drop(unsafe { Box::from_raw(handle.cast::<Instance>()) });
     }
 }
 

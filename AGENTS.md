@@ -2,20 +2,21 @@
 
 This is an independently built example, not part of the Hypr Cargo workspace.
 Before changing code, read `README.md` and the complete native contract in the SDK crate’s `src/abi/mod.rs`. Other links are task-specific references.
+The root template passes stereo samples through in `src/processor.rs`. Its module declares zero parameters and no custom presentation. The installable Gain example lives in `examples/gain/`.
 The Gain DSP/UI contract is manifest format 1, minimum SDK 1.2, native DSP ABI 6.
-The default package includes optional skills and therefore requires SDK 1.11.
+The Gain example includes optional skills and therefore requires SDK 1.11.
 An absent/empty skills collection preserves SDK 1.2. Native ABI stays 6.
 The separate `examples/acp-agent` template uses SDK 1.7 and no native DSP ABI. Do not guess
 compatibility from the Cargo package version.
 
-- `src/gain.rs`: safe, allocation-free stereo processor and event validation.
+- `examples/gain/src/gain.rs`: safe, allocation-free stereo processor and event validation.
 - `src/native.rs`: the only unsafe code; C ABI pointer/lifetime boundary.
 - `rudiment.template.json`: data-only package, module and UI declaration.
-- `src/bin/package.rs`: explicit local packaging; never install or enable here.
-- `skills/<name>/SKILL.md`: optional agent workflows; text resources are embedded
+- `examples/gain/src/bin/package.rs`: explicit local packaging; never install or enable here.
+- `examples/gain/skills/<name>/SKILL.md`: optional agent workflows; text resources are embedded
   in the manifest at packaging time by the public `ferment-skill-files` loader.
 - `host-tests/tests/native.rs`: real separately built library and installer lifecycle.
-- `examples/`: optional control-plane/media examples, never audio callbacks.
+- `examples/acp-agent/` and `examples/media.ts`: optional control-plane/media examples.
 
 Use `hyprzero-rudiments-sdk` in the extension and the installed Hypr CLI for packaging. The host-tests crate may link the private host fixture. Never import app
 internals, own another audio device, duplicate the media/analysis engine, or put

@@ -30,7 +30,7 @@ fn explicit_cross_target_is_verified_and_published_without_loading_the_library()
     assert_eq!(manifest.skills.len(), 1);
     let skill = &manifest.skills[0];
     assert_eq!(skill.name, "starter-gain");
-    let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../skills/starter-gain");
+    let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../examples/gain/skills/starter-gain");
     assert_eq!(
         skill.instructions,
         std::fs::read_to_string(source.join("SKILL.md")).unwrap()

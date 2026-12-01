@@ -1,25 +1,19 @@
-//! A small native effect: one shared parameter contract, no device/UI ownership.
+//! Native entry point for a stereo audio Rudiment.
 #![deny(unsafe_code)]
 
-mod gain;
 #[allow(unsafe_code)]
 mod native;
+mod processor;
 
-pub const PUBLISHER: &str = "org.example";
-pub const PACKAGE_NAME: &str = "ferment-rudiment-starter";
-pub const MODULE_ID: &str = "org.example.starter.gain";
-pub const GAIN_ID: &str = "gain";
-pub const GAIN_DEFAULT: f64 = 1.;
+const MODULE_ID: &str = "org.example.template.stereo";
 
-/// Data only, also used to compare the separately compiled library at activation.
-pub fn descriptor() -> hyprzero_rudiments_sdk::abi::Descriptor {
+fn descriptor() -> hyprzero_rudiments_sdk::abi::Descriptor {
     let mut id = [0; 64];
     id[..MODULE_ID.len()].copy_from_slice(MODULE_ID.as_bytes());
     hyprzero_rudiments_sdk::abi::Descriptor {
         id,
         inputs: 2,
         outputs: 2,
-        parameters: 1,
         ..Default::default()
     }
 }

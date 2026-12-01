@@ -4,12 +4,12 @@ Use this repository to create your own Rudiment, an extension you can install in
 
 ## Start your own Rudiment
 
-Copy the example closest to what you want to build. Give your package its own name and replace the example publisher, `org.example`, with your own ID.
+To create a named project with the installed Hypr CLI, run `hypr rudiment new my-effect`. In the app, ask the project agent to create the Rudiment. Both paths start with a stereo input and output. The default processor copies the audio at unity level. Edit [src/processor.rs](src/processor.rs) to change what you hear. [Build the template](docs/development.md#build-the-template)
 
-- **Add a module to the graph.** Starter Gain shows how to declare a node with ports and connect an Inspector control to a Rust implementation. Use the root project for this example. [Build and adapt a module](docs/development.md)
-- **Add an agent to the chat.** The agent example is a complete package in one directory. Copy it and edit the manifest to point to your installed ACP-compatible CLI. It needs no Rust build. [Create an agent package](examples/acp-agent/README.md)
+## Examples
 
-You can also include a skill in your package to teach an agent how to use it. The included skill shows how to change a node parameter through the project SDK and read the value back. [Write a package skill](docs/development.md#optional-agent-skills)
+- [Gain](examples/gain/) is an installable stereo effect with a volume control. It shows how a Rust processor, an Inspector parameter and an optional package skill work together.
+- [ACP agent](examples/acp-agent/README.md) registers an installed agent CLI with the chat.
 
 ## Try it in HyprZero
 
