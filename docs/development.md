@@ -26,4 +26,4 @@ The safe processor is in `examples/gain/src/gain.rs`. The manifest declares port
 }
 ```
 
-Central reads the listing, the manifest and the images from the submitted commit. [Submission guide](https://github.com/hyprzero-ai/hyprzero-rudiments/blob/main/CONTRIBUTING.md)
+Central reads the listing, the manifest and the images from the submitted commit. Each Store release includes its own copy of the images. [Submission guide](https://github.com/hyprzero-ai/hyprzero-rudiments/blob/main/CONTRIBUTING.md)

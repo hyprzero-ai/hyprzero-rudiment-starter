@@ -16,6 +16,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Prepare Store submission
-        uses: hyprzero-ai/hyprzero-rudiments@b242c6acd7d06569c430497c0517741ddf9c3065
+        uses: hyprzero-ai/hyprzero-rudiments@b14541ca7c20c9699b616e76660632e6cecbc12b
         with:
           manifest: ${{ inputs.manifest }}
