@@ -10,7 +10,7 @@ With HyprZero installed, run `hypr rudiment new my-rudiment` or ask the project 
 
 Run `hypr rudiment build` in the new directory. The command tests the Rust library and prints the package directory. Choose **HyprZero → Rudiments… → Install or update…**, select that directory and enable the package. Open its command in **Tools → Rudiment Commands**.
 
-For a stereo processor, use `hypr rudiment new my-effect --template audio`. For a manifest-only package, use `--template package`. [Gain example](examples/gain/) · [Agent example](examples/acp-agent/) · [Development guide](docs/development.md)
+For a stereo processor, use `hypr rudiment new my-effect --template audio`. For a manifest-only package, use `--template package`. The examples live in the Starter repository. [Gain example](https://github.com/hyprzero-ai/hyprzero-rudiment-starter/tree/main/examples/gain) · [Agent example](https://github.com/hyprzero-ai/hyprzero-rudiment-starter/tree/main/examples/acp-agent) · [Development guide](docs/development.md)
 
 ## Publish in Rudiments Store
 

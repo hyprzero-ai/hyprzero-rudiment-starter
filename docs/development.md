@@ -10,7 +10,7 @@ Cargo resolves the SDK from the registry. During preparation of the first public
 
 ## Gain example
 
-In `examples/gain/`, run `cargo test --locked --lib` and `hypr rudiment build`. Select the printed package directory in HyprZero, enable the package and add **Starter Gain** to the graph. Connect a playing stereo source and Audio Out. Lowering Gain from 1 to 0.5 reduces the level by about 6 dB.
+In a checkout of the Starter repository, open `examples/gain/` and run `cargo test --locked --lib` and `hypr rudiment build`. Select the printed package directory in HyprZero, enable the package and add **Starter Gain** to the graph. Connect a playing stereo source and Audio Out. Lowering Gain from 1 to 0.5 reduces the level by about 6 dB.
 
 The safe processor is in `examples/gain/src/gain.rs`. The manifest declares ports and the Gain parameter. The optional agent skill lives next to that manifest in `skills/starter-gain/`. The public example can be built independently. Hypr’s own repository runs the additional host installation and lifecycle checks.
 
