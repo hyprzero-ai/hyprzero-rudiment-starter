@@ -22,6 +22,3 @@ Thumbs.db
 Desktop.ini
 *.swp
 *.swo
-
-/host-tests/target/
-/host-tests/Cargo.lock

@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "package": {
+    "publisher": "org.example",
+    "name": "ferment-rudiment-template"
+  },
+  "version": "0.1.0",
+  "name": "Stereo Template",
+  "sdk": {
+    "major": 1,
+    "minor": 2
+  },
+  "dsp_abi": 6,
+  "artifacts": {
+  },
+  "modules": [
+    {
+      "id": "org.example.template.stereo",
+      "name": "Stereo Template",
+      "state_version": 1,
+      "inputs": 2,
+      "outputs": 2,
+      "ports": [
+        {
+          "id": "in",
+          "name": "Audio in",
+          "direction": "input",
+          "first_channel": 0,
+          "channels": 2
+        },
+        {
+          "id": "out",
+          "name": "Audio out",
+          "direction": "output",
+          "first_channel": 0,
+          "channels": 2
+        }
+      ],
+      "sources": [
+
+      ],
+      "parameters": [
+
+      ],
+      "transport": false,
+      "streaming": false
+    }
+  ],
+  "dependencies": [
+
+  ]
+}

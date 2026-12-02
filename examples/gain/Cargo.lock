@@ -6,7 +6,7 @@ version = 4
 name = "hyprzero-rudiment-sdk"
 version = "0.1.0-alpha.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4fe2bfb7b438bb10e064de045ac0d34b0c8d38212479439b55a748faa56a5f5b"
+checksum = "dc2094152744e9da238567a8f6fcbb9425d5fa80a131f61123831fd576726fd3"
 
 [[package]]
 name = "hyprzero-rudiment-starter"

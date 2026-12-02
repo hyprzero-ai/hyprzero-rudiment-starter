@@ -1,19 +1,19 @@
-//! Native entry point for a stereo audio Rudiment.
-#![deny(unsafe_code)]
+//! Entry point for the Run command declared in rudiment.template.json.
+use hyprzero_rudiment_sdk::prelude::*;
 
-#[allow(unsafe_code)]
-mod native;
-mod processor;
+struct Program;
 
-const MODULE_ID: &str = "org.example.template.stereo";
+impl Rudiment for Program {
+    fn new(_hypr: &Hypr) -> Self {
+        Self
+    }
 
-fn descriptor() -> hyprzero_rudiment_sdk::abi::Descriptor {
-    let mut id = [0; 64];
-    id[..MODULE_ID.len()].copy_from_slice(MODULE_ID.as_bytes());
-    hyprzero_rudiment_sdk::abi::Descriptor {
-        id,
-        inputs: 2,
-        outputs: 2,
-        ..Default::default()
+    fn command(&mut self, command: &Command, _hypr: &Hypr) -> Result<Json> {
+        match command.id.as_str() {
+            "run" => Ok(Json::from("Ready")),
+            id => Err(Error::failed(format!("Unknown command {id}"))),
+        }
     }
 }
+
+rudiment!(Program);

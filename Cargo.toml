@@ -5,7 +5,7 @@ license = "MIT OR Apache-2.0"
 edition = "2024"
 rust-version = "1.96"
 publish = false
-description = "Minimal stereo audio Rudiment for HyprZero"
+description = "Native Rudiment for HyprZero"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
@@ -25,3 +25,6 @@ unsafe_op_in_unsafe_fn = "deny"
 
 [lints.clippy]
 undocumented_unsafe_blocks = "deny"
+
+[workspace]
+exclude = ["examples/gain"]
