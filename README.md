@@ -1,10 +1,10 @@
 # HyprZero Rudiment Starter
 
-A new Rudiment is a Rust library. The starter registers one **Run** command in HyprZero. Edit `src/lib.rs` to give it a purpose. The public dependency is `hyprzero-rudiment-sdk`.
+The default Rudiment is a Rust library with one **Run** command in HyprZero. Edit `src/lib.rs` to give it a purpose. The public dependency is `hyprzero-rudiment-sdk`.
 
-**[Use this template](https://github.com/new?template_owner=hyprzero-ai&template_name=hyprzero-rudiment-starter)** creates a repository in your GitHub account. Give your package its own publisher and name in `rudiment.template.json`.
+**[Use this template](https://github.com/new?template_owner=hyprzero-ai&template_name=hyprzero-rudiment-starter)** copies the repository, including the templates and examples, to your GitHub account. Give your package its own publisher and name in `rudiment.template.json`.
 
-With HyprZero installed, run `hypr rudiment new my-rudiment` or ask the project agent to create it. Both use this repository. The agent puts the sources in `rudiments/my-rudiment/` inside the project. HyprZero supplies Git through its command tools and checks the minimum HyprZero version in the manifest.
+With HyprZero installed, run `hypr rudiment new my-rudiment` or ask the project agent to create it. Hypr fetches this repository and copies the selected template, instructions and Store card into the new project. The examples stay in the Starter and SDK. The project agent creates the sources in `rudiments/my-rudiment/`. HyprZero supplies Git through its command tools and checks the minimum HyprZero version in the manifest.
 
 ## Build and try it
 

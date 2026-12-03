@@ -8,6 +8,18 @@ The default project is a native program using the public Rust SDK. Its Run comma
 
 Cargo resolves the SDK from the registry. During preparation of the first public release, test the SDK candidate in a disposable Cargo registry or checkout. Regenerate the release lockfile against crates.io once the approved SDK is public.
 
+## SDK examples
+
+In a Rust project, run `cargo metadata --locked --format-version 1` in the environment where you build. In `packages`, find `hyprzero-rudiment-sdk`. Open its `manifest_path` and look beside that Cargo.toml for the SDK's README and `examples/`. The directories available there match the SDK version in the project's lockfile.
+
+| When you want to build… | Look for this example |
+| --- | --- |
+| A graph node with buttons and knobs | `controls` |
+| A node that puts text on a picture | `title-card` |
+| A panel that binds knobs to other nodes' parameters | `macro-panel` |
+
+Each example includes Rust source and a manifest. For a package that declares an external agent, use the manifest in the [ACP example](https://github.com/hyprzero-ai/hyprzero-rudiment-starter/tree/main/examples/acp-agent).
+
 ## Gain example
 
 In a checkout of the Starter repository, open `examples/gain/` and run `cargo test --locked --lib` and `hypr rudiment build`. Select the printed package directory in HyprZero, enable the package and add **Starter Gain** to the graph. Connect a playing stereo source and Audio Out. Lowering Gain from 1 to 0.5 reduces the level by about 6 dB.
