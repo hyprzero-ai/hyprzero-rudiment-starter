@@ -6,7 +6,7 @@ mod gain;
 mod native;
 
 pub const PUBLISHER: &str = "org.example";
-pub const PACKAGE_NAME: &str = "ferment-rudiment-starter";
+pub const PACKAGE_NAME: &str = "hyprzero-rudiment-starter";
 pub const MODULE_ID: &str = "org.example.starter.gain";
 pub const GAIN_ID: &str = "gain";
 pub const GAIN_DEFAULT: f64 = 1.;

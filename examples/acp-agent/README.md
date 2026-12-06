@@ -16,7 +16,7 @@ declared SDK to 1.6 only when intentionally targeting a pre-icon host.
 
 1. Copy this directory. Change `package.publisher`, `package.name`, display names
 and the stable `agents[].id` for your own adapter. Keep the package name prefix
-`ferment-rudiment-`; use SemVer for published versions.
+`hyprzero-rudiment-`; use SemVer for published versions.
 2. Set `command` to the installed CLI name and `arguments` to its literal ACP
 stdio arguments. There is no shell interpolation or manifest-selected executable
 path. Optional `user_bin_directories` names bounded relative directories below
