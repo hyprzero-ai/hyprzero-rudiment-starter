@@ -44,6 +44,6 @@ For a full copy with all templates and examples, [fork the Starter on GitHub](ht
 
 Set your package ID, version, supported platforms, minimum HyprZero version and contributors in `rudiment.template.json`. Write a summary in `store/listing.json` and add a cover or screenshots if you like. Commit the card and source together, including the lockfile for Rust projects.
 
-In your GitHub repository, press the button above or open **Actions → Submit to Rudiments Store**, then **Run workflow**. Open the link in the run summary and send the prefilled form. Only people with write access to the repository can run it. The Store posts the result on your submission. [Submission guide](https://github.com/hyprzero-ai/hyprzero-rudiments/blob/main/CONTRIBUTING.md)
+In your GitHub repository, press the button above (or open **Actions → Submit to Rudiments Store**), then **Run workflow** — or push a `v*` tag. The workflow opens a submission pull request in the Store automatically, prints the PR link in the run log and summary, and waits for the Store checks to pass or fail. Only people with write access to the repository can run it. [Submission guide](https://github.com/hyprzero-ai/hyprzero-rudiments/blob/main/CONTRIBUTING.md)
 
 The Starter and its examples are dual-licensed. Choose [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).
