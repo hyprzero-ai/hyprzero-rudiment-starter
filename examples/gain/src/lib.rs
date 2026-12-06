@@ -5,7 +5,7 @@ mod gain;
 #[allow(unsafe_code)]
 mod native;
 
-pub const PUBLISHER: &str = "org.example";
+pub const PUBLISHER: &str = "your-github-username";
 pub const PACKAGE_NAME: &str = "hyprzero-rudiment-starter";
 pub const MODULE_ID: &str = "org.example.starter.gain";
 pub const GAIN_ID: &str = "gain";

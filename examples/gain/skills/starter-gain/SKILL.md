@@ -4,7 +4,7 @@ description: Configure the Starter Gain Rudiment, change its stereo level, or di
 ---
 
 Starter Gain is module `org.example.starter.gain` from package
-`org.example/hyprzero-rudiment-starter`. It multiplies both stereo channels by
+`your-github-username/hyprzero-rudiment-starter`. It multiplies both stereo channels by
 the linear `gain` parameter: 0 is silent, 1 is unity, default 1. It is an effect,
 not a source: connect stereo audio → Audio in → Audio out → output. There is
 no Play command or source slot. Abrupt gain changes are not smoothed.
