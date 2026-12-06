@@ -1,5 +1,6 @@
 # HyprZero Rudiment Starter
 
+[![Submit to Rudiments Store](https://img.shields.io/badge/Submit_to-Rudiments_Store-2ea44f?logo=github)](../../actions/workflows/submit-to-store.yml)
 A Rudiment can cut clips on a timeline, draw a control panel in the graph, or process stereo audio. This is where you start building one for HyprZero.
 
 **[Build your first Rudiment](#build-your-first-rudiment)** · [Working examples](#working-examples) · [Rudiments Store](https://github.com/hyprzero-ai/hyprzero-rudiments)
@@ -41,8 +42,6 @@ For a full copy with all templates and examples, [fork the Starter on GitHub](ht
 ## Publish to the Store
 
 Set your package ID, version, supported platforms, minimum HyprZero version and contributors in `rudiment.template.json`. Write a summary in `store/listing.json` and add a cover or screenshots if you like. Commit the card and source together, including the lockfile for Rust projects.
-
-[![Submit to Rudiments Store](https://img.shields.io/badge/Submit_to-Rudiments_Store-2ea44f?logo=github)](../../actions/workflows/submit-to-store.yml)
 
 In your GitHub repository, press the button above or open **Actions → Submit to Rudiments Store**, then **Run workflow**. Open the link in the run summary and send the prefilled form. Only people with write access to the repository can run it. The Store posts the result on your submission. [Submission guide](https://github.com/hyprzero-ai/hyprzero-rudiments/blob/main/CONTRIBUTING.md)
 
