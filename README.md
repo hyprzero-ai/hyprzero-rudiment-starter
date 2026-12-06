@@ -1,6 +1,7 @@
 # HyprZero Rudiment Starter
 
 [![Submit to Rudiments Store](https://img.shields.io/badge/Submit_to-Rudiments_Store-2ea44f?logo=github)](../../actions/workflows/submit-to-store.yml)
+
 A Rudiment can cut clips on a timeline, draw a control panel in the graph, or process stereo audio. This is where you start building one for HyprZero.
 
 **[Build your first Rudiment](#build-your-first-rudiment)** · [Working examples](#working-examples) · [Rudiments Store](https://github.com/hyprzero-ai/hyprzero-rudiments)
