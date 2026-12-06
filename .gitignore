@@ -22,3 +22,6 @@ Thumbs.db
 Desktop.ini
 *.swp
 *.swo
+
+# Cargo build output in any crate of this checkout
+target/
