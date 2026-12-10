@@ -7,24 +7,20 @@
   "version": "0.1.0",
   "name": "My Rudiment",
   "sdk": {
-    "major": 1,
-    "minor": 20
+    "major": 2,
+    "minor": 0
   },
   "dsp_abi": 0,
-  "artifacts": {
-  },
-  "modules": [
-
-  ],
-  "dependencies": [
-
-  ],
+  "artifacts": {},
+  "modules": [],
+  "dependencies": [],
   "program": {
     "abi": 1
   },
   "application": {
     "menu": [
-      "run"
+      "run",
+      "panel"
     ],
     "commands": [
       {
@@ -33,17 +29,31 @@
         "action": {
           "kind": "run_program"
         }
+      },
+      {
+        "id": "panel",
+        "title": "Show panel",
+        "action": {
+          "kind": "run_program"
+        }
       }
     ],
     "panels": [
-
+      {
+        "id": "panel",
+        "title": "My Rudiment",
+        "drawn": true,
+        "floating": true,
+        "size": [
+          240,
+          160
+        ]
+      }
     ]
   },
   "store": {
-    "min_hypr": "0.2.0-beta.2",
-    "contributors": [
-
-    ],
+    "min_hypr": "0.2.0-beta.8",
+    "contributors": [],
     "targets": [
       "aarch64-apple-darwin",
       "x86_64-pc-windows-msvc"

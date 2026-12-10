@@ -10,7 +10,7 @@ A Rudiment can cut clips on a timeline, draw a control panel in the graph, or pr
 
 ## Build your first Rudiment
 
-**During the preview**, use a HyprZero build that includes the new Starter workflow. The Rust templates also need Cargo configured for the SDK candidate until `hyprzero-rudiment-sdk` is published on crates.io. The `package` template needs only HyprZero. [Development guide](docs/development.md)
+**During the preview**, the templates are built for Rudiments SDK 2.0 and need HyprZero 0.2.0-beta.8 or later. The steps below need a HyprZero build that includes the new Starter workflow: `hypr rudiment new` in 0.2.0-beta.8 still writes its own smaller projects, a stereo processor by default. Until that build is released, [fork the Starter](https://github.com/hyprzero-ai/hyprzero-rudiment-starter/fork) and run `hypr rudiment build` in your copy. The Rust templates take `hyprzero-rudiment-sdk` from crates.io. The `package` template needs only HyprZero. [Development guide](docs/development.md)
 
 Open a terminal in the directory where you keep your projects.
 

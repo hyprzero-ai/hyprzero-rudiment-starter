@@ -7,8 +7,8 @@
   "version": "0.1.0",
   "name": "Stereo Template",
   "sdk": {
-    "major": 1,
-    "minor": 2
+    "major": 2,
+    "minor": 0
   },
   "dsp_abi": 6,
   "artifacts": {
