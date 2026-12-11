@@ -11,7 +11,7 @@ description = "Native Rudiment for HyprZero"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-hyprzero-rudiment-sdk = "=0.2.0-alpha.1"
+hyprzero-rudiment-sdk = "=0.2.0-alpha.2"
 
 [profile.dev]
 debug = 1

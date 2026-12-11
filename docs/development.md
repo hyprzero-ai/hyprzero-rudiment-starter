@@ -6,7 +6,7 @@ Run `hypr rudiment new my-rudiment`, enter the new directory and run `hypr rudim
 
 The default project is a native program using the public Rust SDK. Its Run command returns “Ready” and moves a level meter; Show panel opens a small floating panel the program draws. The panel shows the two ideas of Rudiments SDK 2.0: the meter is a live value HyprZero repaints without drawing the panel again, and the program hears about a change through a watched topic rather than a timer. Edit `src/lib.rs` and the command declarations to change it. For a stereo pass-through start with `--template audio`. The `package` template starts from a manifest for graph, application or agent contributions.
 
-Cargo resolves the SDK from crates.io: `hyprzero-rudiment-sdk = "=0.2.0-alpha.1"`. The lockfile names that archive; commit it with the source.
+Cargo resolves the SDK from crates.io: `hyprzero-rudiment-sdk = "=0.2.0-alpha.2"`. The lockfile names that archive; commit it with the source.
 
 ## SDK examples
 
