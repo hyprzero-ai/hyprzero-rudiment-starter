@@ -8,7 +8,7 @@
   "name": "My Rudiment",
   "sdk": {
     "major": 2,
-    "minor": 0
+    "minor": 1
   },
   "dsp_abi": 0,
   "artifacts": {},
@@ -52,7 +52,7 @@
     ]
   },
   "store": {
-    "min_hypr": "0.2.0-beta.8",
+    "min_hypr": "0.4.0",
     "contributors": [],
     "targets": [
       "aarch64-apple-darwin",
